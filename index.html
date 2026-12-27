@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>FB Video Looper - Loop Facebook Video Otomatis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #0A1931;
+      --bg-deeper: #061022;
+      --card-bg: #10264F;
+      --card-border: rgba(24, 119, 242, 0.25);
+      --primary: #1877F2;
+      --accent: #00A2FF;
+      --text: #EAF2FF;
+      --text-muted: #8FA8D0;
+      --danger: #FF5B6E;
+      --warning: #FFB020;
+      --success: #16D39A;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at top center, #122E63 0%, var(--bg-dark) 45%, var(--bg-deeper) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 16px 12px 40px;
+      line-height: 1.5;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 20px rgba(24, 119, 242, 0.45);
+      flex-shrink: 0;
+    }
+
+    .brand-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: #fff;
+    }
+
+    .brand-text h1 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .brand-text p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4px 2px 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(24, 119, 242, 0.16);
+      border: 1px solid rgba(0, 162, 255, 0.3);
+      color: var(--accent);
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+    }
+
+    .hero h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 6px;
+    }
+
+    .hero h2 span {
+      background: linear-gradient(90deg, var(--accent), #6BCBFF);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Card */
+    .card {
+      background: rgba(16, 38, 79, 0.92);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .input-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .input-label svg {
+      width: 17px;
+      height: 17px;
+      stroke: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .url-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .url-input {
+      flex: 1;
+      background: rgba(6, 16, 34, 0.8);
+      border: 1.5px solid rgba(143, 168, 208, 0.25);
+      border-radius: var(--radius-md);
+      padding: 14px 14px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      min-width: 0;
+    }
+
+    .url-input::placeholder {
+      color: #5E78A3;
+    }
+
+    .url-input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 162, 255, 0.18);
+    }
+
+    .btn-paste {
+      background: rgba(24, 119, 242, 0.2);
+      border: 1.5px solid rgba(0, 162, 255, 0.35);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      padding: 0 14px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s, transform 0.1s;
+      flex-shrink: 0;
+    }
+
+    .btn-paste:active {
+      transform: scale(0.96);
+    }
+
+    .btn-paste:hover {
+      background: rgba(24, 119, 242, 0.35);
+    }
+
+    /* Validation / Warning messages */
+    .msg-box {
+      display: none;
+      font-size: 0.78rem;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .msg-box.show {
+      display: flex;
+    }
+
+    .msg-valid {
+      background: rgba(22, 211, 154, 0.12);
+      border: 1px solid rgba(22, 211, 154, 0.35);
+      color: #6CF3C9;
+    }
+
+    .msg-warning {
+      background: rgba(255, 176, 32, 0.14);
+      border: 1px solid rgba(255, 176, 32, 0.4);
+      color: #FFD178;
+    }
+
+    .msg-error {
+      background: rgba(255, 91, 110, 0.14);
+      border: 1px solid rgba(255, 91, 110, 0.4);
+      color: #FFA0AB;
+    }
+
+    /* Number stepper */
+    .stepper-box {
+      display: flex;
+      align-items: center;
+      background: rgba(6, 16, 34, 0.8);
+      border: 1.5px solid rgba(143, 168, 208, 0.25);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .stepper-btn {
+      width: 54px;
+      height: 54px;
+      background: rgba(24, 119, 242, 0.15);
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+
+    .stepper-btn:active {
+      background: rgba(24, 119, 242, 0.4);
+    }
+
+    .stepper-input-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 0 8px;
+    }
+
+    .num-input {
+      width: 90px;
+      background: transparent;
+      border: none;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      -moz-appearance: textfield;
+    }
+
+    .num-input::-webkit-outer-spin-button,
+    .num-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .num-input:disabled {
+      opacity: 0.45;
+    }
+
+    .num-suffix {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Quick presets */
+    .preset-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .preset-btn {
+      background: rgba(6, 16, 34, 0.65);
+      border: 1px solid rgba(143, 168, 208, 0.2);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 9px 4px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-btn.active,
+    .preset-btn:active {
+      background: var(--primary);
+      border-color: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(24, 119, 242, 0.35);
+    }
+
+    /* Checkbox Tak Terbatas */
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(6, 16, 34, 0.55);
+      border: 1px solid rgba(143, 168, 208, 0.18);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      margin-bottom: 18px;
+      user-select: none;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      border: 2px solid var(--accent);
+      background: transparent;
+      cursor: pointer;
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.15s;
+    }
+
+    .checkbox-row input[type="checkbox"]:checked {
+      background: var(--primary);
+      border-color: var(--accent);
+    }
+
+    .checkbox-row input[type="checkbox"]:checked::after {
+      content: '';
+      position: absolute;
+      left: 7px;
+      top: 3px;
+      width: 6px;
+      height: 11px;
+      border: solid #fff;
+      border-width: 0 2.5px 2.5px 0;
+      transform: rotate(45deg);
+    }
+
+    .checkbox-text strong {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .checkbox-text span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    /* Primary Button */
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      border: none;
+      border-radius: var(--radius-md);
+      padding: 17px 20px;
+      color: #fff;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(24, 119, 242, 0.45);
+      transition: transform 0.12s, box-shadow 0.2s, opacity 0.2s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+      box-shadow: 0 4px 12px rgba(24, 119, 242, 0.35);
+    }
+
+    .btn-primary svg {
+      width: 22px;
+      height: 22px;
+      fill: #fff;
+    }
+
+    .btn-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    /* Player Section */
+    .player-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .player-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .live-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    .live-dot.playing {
+      background: #FF4D6D;
+      box-shadow: 0 0 10px #FF4D6D;
+      animation: pulse 1.4s infinite;
+    }
+
+    .live-dot.done {
+      background: var(--success);
+      box-shadow: 0 0 10px var(--success);
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+
+    .loop-badge {
+      background: rgba(24, 119, 242, 0.18);
+      border: 1px solid rgba(0, 162, 255, 0.3);
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .video-player {
+      width: 100%;
+      min-height: 220px;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid rgba(143, 168, 208, 0.18);
+    }
+
+    .video-player .fb-video {
+      width: 100%;
+    }
+
+    .player-placeholder {
+      text-align: center;
+      padding: 32px 20px;
+      color: var(--text-muted);
+    }
+
+    .player-placeholder svg {
+      width: 44px;
+      height: 44px;
+      stroke: rgba(143, 168, 208, 0.45);
+      margin-bottom: 10px;
+    }
+
+    .player-placeholder p {
+      font-size: 0.85rem;
+    }
+
+    /* Status & Progress */
+    .status-panel {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .counter-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 4px solid rgba(24, 119, 242, 0.25);
+      border-top-color: var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      background: rgba(6, 16, 34, 0.7);
+      transition: border-color 0.3s;
+    }
+
+    .counter-circle.done {
+      border-color: var(--success);
+      color: var(--success);
+    }
+
+    .status-text {
+      font-size: 0.98rem;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+      min-height: 24px;
+    }
+
+    .status-text.done {
+      color: var(--success);
+    }
+
+    .progress-wrap {
+      width: 100%;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      background: rgba(6, 16, 34, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-fill.done {
+      background: var(--success);
+    }
+
+    .sdk-tip {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 0 6px;
+    }
+  </style>
+</head>
+<body>
+  <div id="fb-root"></div>
+
+  <main class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.1H7.5v3h2.7V21h3.3z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>FB Video Looper</h1>
+          <p>Loop Facebook Video Otomatis</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="badge">
+        <span class="badge-dot"></span>
+        FACEBOOK VIDEO LOOP
+      </div>
+      <h2>Putar Video Facebook <span>Berulang Tanpa Henti</span></h2>
+      <p>Tempel link, atur jumlah putaran, dan biarkan video berputar otomatis.</p>
+    </section>
+
+    <!-- Control Card -->
+    <section class="card">
+      <!-- URL Input -->
+      <div class="input-group">
+        <label class="input-label" for="fbUrlInput">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+          </svg>
+          Paste Link Video Facebook
+        </label>
+        <div class="url-row">
+          <input
+            type="url"
+            id="fbUrlInput"
+            class="url-input"
+            placeholder="https://www.facebook.com/watch/?v=..."
+            inputmode="url"
+            autocomplete="off"
+          />
+          <button type="button" id="pasteBtn" class="btn-paste">
+            Tempel
+          </button>
+        </div>
+
+        <div id="msgValid" class="msg-box msg-valid">
+          <span>&#10004;</span>
+          <span id="msgValidText">Link valid &bull; Siap diputar</span>
+        </div>
+        <div id="msgWarning" class="msg-box msg-warning">
+          <span>&#9888;</span>
+          <span id="msgWarningText"></span>
+        </div>
+        <div id="msgError" class="msg-box msg-error">
+          <span>&#10006;</span>
+          <span id="msgErrorText"></span>
+        </div>
+      </div>
+
+      <!-- Loop Count Input -->
+      <div class="input-group">
+        <label class="input-label" for="loopCountInput">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+          </svg>
+          Mau Ditonton Berapa Kali?
+        </label>
+
+        <div class="stepper-box">
+          <button type="button" id="decBtn" class="stepper-btn" aria-label="Kurangi">&minus;</button>
+          <div class="stepper-input-wrap">
+            <input
+              type="number"
+              id="loopCountInput"
+              class="num-input"
+              value="10"
+              min="0"
+              inputmode="numeric"
+            />
+            <span class="num-suffix">kali</span>
+          </div>
+          <button type="button" id="incBtn" class="stepper-btn" aria-label="Tambah">+</button>
+        </div>
+
+        <div class="preset-row">
+          <button type="button" class="preset-btn" data-val="5">5x</button>
+          <button type="button" class="preset-btn active" data-val="10">10x</button>
+          <button type="button" class="preset-btn" data-val="25">25x</button>
+          <button type="button" class="preset-btn" data-val="50">50x</button>
+          <button type="button" class="preset-btn" data-val="100">100x</button>
+        </div>
+      </div>
+
+      <!-- Infinite Checkbox -->
+      <label class="checkbox-row" for="infiniteCheckbox">
+        <input type="checkbox" id="infiniteCheckbox" />
+        <div class="checkbox-text">
+          <strong>Tak Terbatas &infin;</strong>
+          <span>Putar terus menerus tanpa berhenti (atau isi angka 0)</span>
+        </div>
+      </label>
+
+      <!-- Main Action Button -->
+      <button type="button" id="playBtn" class="btn-primary">
+        <svg viewBox="0 0 24 24">
+          <path d="M8 5v14l11-7z"/>
+        </svg>
+        PUTAR VIDEO
+      </button>
+      <p class="btn-note">Loop otomatis &bull; Resmi Facebook SDK &bull; Tanpa login tambahan</p>
+    </section>
+
+    <!-- Player Card -->
+    <section class="card">
+      <div class="player-header">
+        <div class="player-title">
+          <span id="liveDot" class="live-dot"></span>
+          Video Player
+        </div>
+        <div id="loopBadge" class="loop-badge">Loop: 0 / 10</div>
+      </div>
+
+      <div id="playerContainer" class="video-player">
+        <div class="player-placeholder">
+          <svg fill="none" viewBox="0 0 24 24" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <p>Video Facebook akan muncul di sini setelah Anda menekan <strong>PUTAR VIDEO</strong>.</p>
+        </div>
+      </div>
+
+      <div class="status-panel">
+        <div id="counterCircle" class="counter-circle">0</div>
+        <div id="statusText" class="status-text">Siap memutar video</div>
+
+        <div class="progress-wrap">
+          <div class="progress-meta">
+            <span id="progressLabel">Menunggu link video...</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div id="progressFill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="sdk-tip">
+      Tips: Pastikan video Facebook bersifat <strong>Publik</strong> agar dapat diputar di player resmi.
+    </p>
+  </main>
+
+  <script>
+    // Elemen DOM
+    const fbUrlInput = document.getElementById('fbUrlInput');
+    const pasteBtn = document.getElementById('pasteBtn');
+    const loopCountInput = document.getElementById('loopCountInput');
+    const decBtn = document.getElementById('decBtn');
+    const incBtn = document.getElementById('incBtn');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    const infiniteCheckbox = document.getElementById('infiniteCheckbox');
+    const playBtn = document.getElementById('playBtn');
+    const playerContainer = document.getElementById('playerContainer');
+
+    const msgValid = document.getElementById('msgValid');
+    const msgValidText = document.getElementById('msgValidText');
+    const msgWarning = document.getElementById('msgWarning');
+    const msgWarningText = document.getElementById('msgWarningText');
+    const msgError = document.getElementById('msgError');
+    const msgErrorText = document.getElementById('msgErrorText');
+
+    const liveDot = document.getElementById('liveDot');
+    const loopBadge = document.getElementById('loopBadge');
+    const counterCircle = document.getElementById('counterCircle');
+    const statusText = document.getElementById('statusText');
+    const progressLabel = document.getElementById('progressLabel');
+    const progressPercent = document.getElementById('progressPercent');
+    const progressFill = document.getElementById('progressFill');
+
+    // State aplikasi
+    let fbSdkReady = false;
+    let activePlayer = null;
+    let currentLoop = 0;
+    let targetLoops = 10;
+    let isInfinite = false;
+    let activeCleanUrl = '';
+
+    // Parameter pelacak yang akan dihapus
+    const TRACKING_PARAMS = [
+      'mibextid', 'ref', 'refsrc', 'rdid', 'share_url', 'sfnsn',
+      'fs', 's', 'paipv', 'eav', 'utm_source', 'utm_medium',
+      'utm_campaign', 'utm_term', 'utm_content', 'fbclid', 'notif_id',
+      'notif_t', 'extragetparams', 'acontext', 'comment_id', 'reply_comment_id'
+    ];
+
+    // Inisialisasi Facebook SDK
+    window.fbAsyncInit = function () {
+      FB.init({
+        xfbml: true,
+        version: 'v21.0'
+      });
+      fbSdkReady = true;
+
+      // Tangkap instance player Facebook saat XFBML selesai dirender
+      FB.Event.subscribe('xfbml.ready', function (msg) {
+        if (msg.type === 'video' && msg.id === 'fb-looper-video') {
+          activePlayer = msg.instance;
+
+          // Event utama ketika video selesai diputar
+          activePlayer.subscribe('finishedPlaying', handleVideoFinished);
+
+          // Mulai putar otomatis jika memungkinkan
+          try {
+            activePlayer.play();
+          } catch (e) {
+            console.log('Autoplay dibatasi browser, silakan tekan play di video.');
+          }
+        }
+      });
+    };
+
+    // Muat script Facebook SDK secara asynchronous
+    (function (d, s, id) {
+      let js, fjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) return;
+      js = d.createElement(s);
+      js.id = id;
+      js.src = 'https://connect.facebook.net/id_ID/sdk.js';
+      js.async = true;
+      js.defer = true;
+      js.crossOrigin = 'anonymous';
+      fjs.parentNode.insertBefore(js, fjs);
+    })(document, 'script', 'facebook-jssdk');
+
+    // Fungsi pesan status input
+    function hideAllMessages() {
+      msgValid.classList.remove('show');
+      msgWarning.classList.remove('show');
+      msgError.classList.remove('show');
+    }
+
+    function showValid(text) {
+      hideAllMessages();
+      msgValidText.textContent = text;
+      msgValid.classList.add('show');
+    }
+
+    function showWarning(text) {
+      hideAllMessages();
+      msgWarningText.textContent = text;
+      msgWarning.classList.add('show');
+    }
+
+    function showError(text) {
+      hideAllMessages();
+      msgErrorText.textContent = text;
+      msgError.classList.add('show');
+    }
+
+    // Bersihkan link Facebook & ubah m.facebook.com -> www.facebook.com
+    function cleanFacebookUrl(rawUrl) {
+      const trimmed = rawUrl.trim();
+      if (!trimmed) {
+        return { error: 'Silakan tempel link video Facebook terlebih dahulu.' };
+      }
+
+      let parsed;
+      try {
+        parsed = new URL(trimmed);
+      } catch (e) {
+        return { error: 'Format link tidak valid. Pastikan diawali https://' };
+      }
+
+      const host = parsed.hostname.toLowerCase();
+
+      // Peringatan khusus untuk link pendek fb.watch
+      if (host === 'fb.watch' || host.endsWith('.fb.watch')) {
+        return {
+          warning: 'Link pendek fb.watch tidak didukung langsung oleh Facebook SDK Player. Buka link tersebut di browser, lalu salin URL panjangnya (www.facebook.com/...).',
+          url: trimmed,
+          isShortLink: true
+        };
+      }
+
+      // Pastikan domain adalah Facebook
+      if (!host.includes('facebook.com') && !host.includes('fb.com')) {
+        return { error: 'Link ini bukan berasal dari Facebook.' };
+      }
+
+      // Ubah m.facebook.com, web.facebook.com, touch.facebook.com menjadi www.facebook.com
+      if (host === 'm.facebook.com' || host === 'mobile.facebook.com' || host === 'touch.facebook.com' || host === 'web.facebook.com' || host === 'facebook.com') {
+        parsed.hostname = 'www.facebook.com';
+      }
+
+      // Bersihkan parameter pelacak
+      TRACKING_PARAMS.forEach((param) => parsed.searchParams.delete(param));
+
+      // Hapus parameter lain jika bukan ?v= (untuk /watch/?v=...)
+      if (parsed.pathname.includes('/watch')) {
+        const videoId = parsed.searchParams.get('v');
+        parsed.search = videoId ? `?v=${encodeURIComponent(videoId)}` : '';
+      }
+
+      // Hapus hash (#...)
+      parsed.hash = '';
+
+      return { url: parsed.toString(), isShortLink: false };
+    }
+
+    // Validasi real-time saat mengetik / menempel link
+    function validateInputLive() {
+      const val = fbUrlInput.value.trim();
+      if (!val) {
+        hideAllMessages();
+        return;
+      }
+      const res = cleanFacebookUrl(val);
+      if (res.error) {
+        showError(res.error);
+      } else if (res.warning) {
+        showWarning(res.warning);
+      } else {
+        showValid('Link valid • Siap diputar');
+      }
+    }
+
+    fbUrlInput.addEventListener('input', validateInputLive);
+
+    // Tombol Tempel dari Clipboard
+    pasteBtn.addEventListener('click', async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          fbUrlInput.value = text.trim();
+          validateInputLive();
+        }
+      } catch (e) {
+        fbUrlInput.focus();
+        showWarning('Izin clipboard ditolak browser. Silakan tempel manual (Tekan lama > Tempel).');
+      }
+    });
+
+    // Kontrol jumlah putaran & preset
+    function syncPresetHighlight() {
+      const val = parseInt(loopCountInput.value, 10);
+      presetBtns.forEach((btn) => {
+        const bVal = parseInt(btn.dataset.val, 10);
+        btn.classList.toggle('active', !infiniteCheckbox.checked && bVal === val);
+      });
+    }
+
+    function updateInfiniteState() {
+      const val = parseInt(loopCountInput.value, 10);
+      if (infiniteCheckbox.checked || val === 0) {
+        loopCountInput.disabled = infiniteCheckbox.checked;
+        loopBadge.textContent = 'Loop: ∞ (Tak Terbatas)';
+      } else {
+        loopCountInput.disabled = false;
+        const safeVal = isNaN(val) || val < 1 ? 1 : val;
+        loopBadge.textContent = `Loop: ${currentLoop} / ${safeVal}`;
+      }
+      syncPresetHighlight();
+    }
+
+    decBtn.addEventListener('click', () => {
+      if (infiniteCheckbox.checked) infiniteCheckbox.checked = false;
+      let val = parseInt(loopCountInput.value, 10) || 0;
+      val = Math.max(0, val - 1);
+      loopCountInput.value = val;
+      if (val === 0) infiniteCheckbox.checked = true;
+      updateInfiniteState();
+    });
+
+    incBtn.addEventListener('click', () => {
+      if (infiniteCheckbox.checked) {
+        infiniteCheckbox.checked = false;
+        loopCountInput.value = 1;
+      } else {
+        let val = parseInt(loopCountInput.value, 10) || 0;
+        loopCountInput.value = val + 1;
+      }
+      updateInfiniteState();
+    });
+
+    loopCountInput.addEventListener('input', () => {
+      const val = parseInt(loopCountInput.value, 10);
+      if (val === 0) {
+        infiniteCheckbox.checked = true;
+      }
+      updateInfiniteState();
+    });
+
+    infiniteCheckbox.addEventListener('change', () => {
+      if (!infiniteCheckbox.checked && (parseInt(loopCountInput.value, 10) === 0 || !loopCountInput.value)) {
+        loopCountInput.value = 10;
+      }
+      updateInfiniteState();
+    });
+
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        infiniteCheckbox.checked = false;
+        loopCountInput.value = btn.dataset.val;
+        updateInfiniteState();
+      });
+    });
+
+    // Update tampilan status putaran
+    function updateStatusUI(isFinished = false) {
+      liveDot.classList.remove('playing', 'done');
+      counterCircle.classList.remove('done');
+      statusText.classList.remove('done');
+      progressFill.classList.remove('done');
+
+      if (isFinished) {
+        liveDot.classList.add('done');
+        counterCircle.classList.add('done');
+        statusText.classList.add('done');
+        progressFill.classList.add('done');
+
+        counterCircle.textContent = targetLoops;
+        statusText.textContent = `Selesai, sudah ditonton ${targetLoops} kali`;
+        loopBadge.textContent = `Selesai: ${targetLoops} / ${targetLoops}`;
+        progressLabel.textContent = `Selesai, sudah ditonton ${targetLoops} kali`;
+        progressPercent.textContent = '100%';
+        progressFill.style.width = '100%';
+        return;
+      }
+
+      liveDot.classList.add('playing');
+      counterCircle.textContent = currentLoop;
+
+      if (isInfinite) {
+        statusText.textContent = `Putaran ke-${currentLoop} (Tak Terbatas)`;
+        loopBadge.textContent = `Loop: ${currentLoop} / ∞`;
+        progressLabel.textContent = `Putaran ke-${currentLoop} (Tak Terbatas)`;
+        progressPercent.textContent = '∞';
+        progressFill.style.width = '100%';
+      } else {
+        const pct = Math.min(100, Math.round((currentLoop / targetLoops) * 100));
+        statusText.textContent = `Putaran ke-${currentLoop} dari ${targetLoops}`;
+        loopBadge.textContent = `Loop: ${currentLoop} / ${targetLoops}`;
+        progressLabel.textContent = `Putaran ke-${currentLoop} dari ${targetLoops}`;
+        progressPercent.textContent = `${pct}%`;
+        progressFill.style.width = `${pct}%`;
+      }
+    }
+
+    // Handler ketika video selesai diputar (event finishedPlaying)
+    function handleVideoFinished() {
+      if (isInfinite || currentLoop < targetLoops) {
+        currentLoop += 1;
+        updateStatusUI(false);
+
+        if (activePlayer) {
+          try {
+            activePlayer.seek(0);
+            activePlayer.play();
+          } catch (err) {
+            console.error('Gagal mengulang video:', err);
+          }
+        }
+      } else {
+        updateStatusUI(true);
+      }
+    }
+
+    // Render Facebook Video Player menggunakan FB.XFBML.parse
+    function renderFacebookPlayer(cleanUrl) {
+      activePlayer = null;
+      playerContainer.innerHTML = `
+        <div
+          id="fb-looper-video"
+          class="fb-video"
+          data-href="${cleanUrl}"
+          data-width="auto"
+          data-show-text="false"
+          data-allowfullscreen="true"
+          data-autoplay="true"
+        ></div>
+      `;
+
+      if (window.FB && typeof FB.XFBML !== 'undefined') {
+        FB.XFBML.parse(playerContainer);
+      } else {
+        // Jika SDK belum selesai termuat, tunggu sebentar lalu parse
+        const waitSdk = setInterval(() => {
+          if (window.FB && typeof FB.XFBML !== 'undefined') {
+            clearInterval(waitSdk);
+            FB.XFBML.parse(playerContainer);
+          }
+        }, 300);
+        setTimeout(() => clearInterval(waitSdk), 15000);
+      }
+    }
+
+    // Klik tombol PUTAR VIDEO
+    playBtn.addEventListener('click', () => {
+      const result = cleanFacebookUrl(fbUrlInput.value);
+
+      if (result.error) {
+        showError(result.error);
+        return;
+      }
+
+      if (result.warning) {
+        showWarning(result.warning);
+        return;
+      }
+
+      // Perbarui nilai input dengan URL yang sudah dibersihkan
+      activeCleanUrl = result.url;
+      fbUrlInput.value = activeCleanUrl;
+      showValid('Link dibersihkan & siap diputar');
+
+      // Tentukan mode Tak Terbatas atau jumlah target
+      const rawCount = parseInt(loopCountInput.value, 10);
+      if (infiniteCheckbox.checked || rawCount === 0 || isNaN(rawCount)) {
+        isInfinite = true;
+        targetLoops = 0;
+      } else {
+        isInfinite = false;
+        targetLoops = Math.max(1, rawCount);
+      }
+
+      currentLoop = 1;
+      updateStatusUI(false);
+      renderFacebookPlayer(activeCleanUrl);
+
+      // Scroll halus ke bagian player di layar HP
+      playerContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Inisialisasi awal
+    updateInfiniteState();
+  </script>
+</body>
+</html>
